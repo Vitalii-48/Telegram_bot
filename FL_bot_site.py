@@ -1,7 +1,6 @@
 import telebot, os
 from telebot import types
 from dotenv import load_dotenv
-import os
 
 load_dotenv()
 MY_BOT_TOKEN = os.getenv('MY_BOT_TOKEN')
