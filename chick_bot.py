@@ -51,7 +51,20 @@ async def hello(message: Message):
 @router.message(F.text)
 async def echo_handler(message: Message):
     safe = hd.quote(message.text)
-    await message.answer(f"Ти написав: <b>{safe}</b>")
+
+    # text transformation
+    text = message.text
+    loud = text.upper()
+    reversed_text = text[::-1]
+    count = len(text.split())
+    answer = (
+        f"Ти написав: <b>{safe}</b>\n"
+        f"<u>Його трансформація:</u>\n"
+        f"Капсом: {loud}\n"
+        f"Навпаки: {reversed_text}\n"
+        f"Слів: {count}"
+    )
+    await message.answer(answer)
 
 
 @router.message()
