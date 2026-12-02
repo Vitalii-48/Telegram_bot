@@ -28,7 +28,6 @@ async def cmd_help(message: Message):
 
 @router.message(Command("tags"))
 async def cmd_tags(message: Message):
-    from bot_data import HTML_TAG_EXAMPLES
     text = "Форматування тексту за допомогою тегів HTML:\n\n"
     for name, example in HTML_TAG_EXAMPLES.items():
         text += f"{name}: {example}\n"
@@ -52,7 +51,7 @@ async def hello(message: Message):
 @router.message(F.text)
 async def echo_handler(message: Message):
     safe = hd.quote(message.text)
-    await message.answer(f"Ты написал: <b>{safe}</b>")
+    await message.answer(f"Ти написав: <b>{safe}</b>")
 
 
 @router.message()
