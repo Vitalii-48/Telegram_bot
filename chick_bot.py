@@ -3,7 +3,7 @@ import os
 
 from aiogram import Bot, Dispatcher, Router, F
 from aiogram.client.default import DefaultBotProperties
-from aiogram.filters import CommandStart, Command
+from aiogram.filters import CommandStart, Command, CommandObject
 from aiogram.utils.markdown import html_decoration as hd
 from aiogram.types import Message
 from aiogram.enums import ParseMode
@@ -41,6 +41,34 @@ async def schedule_handler(message: Message):
         "Сьогодні: <i>прибирання</i> і <i>підготовка</i>\n "
         "Завданяня:<code> №3</code>"
     )
+
+
+@router.message(Command("add_recipe"))
+async def add_recipe_handler(message: Message, command: CommandObject):
+    if command.args is None:
+        await message.answer(
+            "Будь ласка, надішліть рецепт подібною командою \n"
+            " /add_recipe  Пиріг 'Cтудент': мука, молоко, яйця, цукор"
+        )
+        return
+
+    if ":" not in command.args:
+        await message.answer("Помилка! Потрібно вказати ':' після назви рецепта.")
+        return
+
+    recipe_title, recipe_ingredient = command.args.split(":", 1)
+    recipe_title = recipe_title.strip()
+
+    ingredients = [ing.strip() for ing in recipe_ingredient.split(",")]
+
+    if len(ingredients) < 2:
+        await message.answer("Потрібно вказати два або більше інгредієнтів.")
+        return
+
+    ingradients_line = "\n".join([f"<i>{ingredient}</i>" for ingredient in ingredients])
+    await message.answer(f"Рецепт <b>{recipe_title}</b> додано до списку з такими інгредієнтами:\n"
+                         f"{ingradients_line}")
+
 
 
 @router.message(F.text.lower().contains("привіт"))
