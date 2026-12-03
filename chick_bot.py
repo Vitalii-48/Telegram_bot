@@ -3,13 +3,15 @@ import os
 
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
-from aiogram.filters import CommandStart, Command, CommandObject
-from aiogram.utils.markdown import html_decoration as hd
-from aiogram.types import Message, FSInputFile
 from aiogram.enums import ParseMode
+from aiogram.filters import CommandStart, Command, CommandObject
+from aiogram.types import Message, FSInputFile, KeyboardButton, ReplyKeyboardRemove
+from aiogram.utils.keyboard import ReplyKeyboardBuilder
+from aiogram.utils.markdown import html_decoration as hd
+
 from dotenv import load_dotenv
 
-from bot_data import HTML_TAG_EXAMPLES, SAVED_STICKER, SAVED_PHOTO, LOCAL_PHOTO
+from bot_data import HTML_TAG_EXAMPLES, SAVED_STICKER, SAVED_PHOTO, LOCAL_PHOTO, R_KB_LIST
 
 load_dotenv()
 
@@ -18,7 +20,20 @@ router = Router()
 
 @router.message(CommandStart())
 async def start_handler(message: Message):
-    await message.answer("Привіт! Я Курча-помічник 🐤")
+    builder = ReplyKeyboardBuilder()
+    builder.add(KeyboardButton(text=R_KB_LIST['list']))
+    builder.add(KeyboardButton(text=R_KB_LIST['add_recipe']))
+    builder.add(KeyboardButton(text=R_KB_LIST['delete_list']))
+    builder.adjust(2, 1)
+
+    await message.answer(
+        "Привіт! Я Курча-помічник 🐤\n"
+            "Що будемо робити сьогодні?",
+            reply_markup=builder.as_markup(
+                resize_keyboard=True,
+                input_field_placeholder="Введіть команду або натисніть кнопку..."
+            )
+    )
 
 
 @router.message(Command("help"))
@@ -39,7 +54,7 @@ async def schedule_handler(message: Message):
     await message.answer(
         "Я <b>курча помічник</b> 🐤\n"
         "Сьогодні: <i>прибирання</i> і <i>підготовка</i>\n "
-        "Завданяня:<code>№3</code>"
+        "Завдання:<code>№3</code>"
     )
 
 @router.message(Command("site"))
@@ -100,6 +115,28 @@ async def add_recipe_handler(message: Message, command: CommandObject):
 @router.message(F.text.lower().contains("привіт"))
 async def hello(message: Message):
     await message.answer("І тобі привіт! 👋")
+
+
+@router.message(F.text == R_KB_LIST['list'])
+async def show_list(message: Message):
+    await message.answer("Ось твій список. Він пустий.")
+
+
+@router.message(F.text == R_KB_LIST['add_recipe'])
+async def add_recipe(message: Message):
+    await message.answer(
+        "Будь ласка, надішліть рецепт подібною командою \n"
+        "/add_recipe Назва: інгредієнт1, інгредієнт2, ..."
+    )
+
+
+@router.message(F.text == R_KB_LIST['delete_list'])
+async def delete_list(message: Message):
+    await message.answer(
+        "Список очищено.\n"
+        "Ховаю Меню",
+        reply_markup=ReplyKeyboardRemove(),
+    )
 
 
 @router.message(F.text)
