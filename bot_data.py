@@ -10,6 +10,12 @@ HTML_TAG_EXAMPLES: dict[str, str] = {
         "Спойлер": "<tg-spoiler>прихований текст</tg-spoiler>",
 }
 
+R_KB_LIST ={
+        "list": "📋 Мій список",
+        "add_recipe": "📖 Додати рецепт",
+        "delete_list": "🗑️ Все видалити"
+}
+
 SAVED_PHOTO = "AgACAgIAAxkBAAIEpGsRXT3-NvLG4bVTXLkoSX1zvpUQAAImJ2sbWeaQSCoSu9-XOf8EAQADAgADeAADPQQ"
 
 SAVED_STICKER = "CAACAgIAAxkBAAIEa2sQY2-499jes2WxlPpQfE3pmrVRAAImDAACeEl5SjABOKmPZFTCPQQ"
