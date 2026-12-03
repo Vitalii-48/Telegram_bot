@@ -124,15 +124,9 @@ async def echo_handler(message: Message):
 @router.message()
 async def inspect_message(message: Message):
     if message.text:
-        print(f"[TEXT] text={message.text!r}")
         await message.answer(f"Ти надіслав текст: {message.text!r}")
+
     elif message.photo:
-        best_photo = message.photo[-1]
-        print(
-            f"[PHOTO] count={len(message.photo)}, "
-            f"best_size={best_photo.width}x{best_photo.height}, "
-            f"file_id={best_photo.file_id}, caption={message.caption!r}"
-        )
         if message.caption:
             await message.answer(f"Ти надіслав фото з підписом: {message.caption!r}")
         else:
@@ -140,29 +134,20 @@ async def inspect_message(message: Message):
 
     elif message.document:
         doc = message.document
-        print(
-            f"[DOCUMENT] name={doc.file_name}, size={doc.file_size}, "
-            f"mime={doc.mime_type}, file_id={doc.file_id}"
-        )
         await message.answer(f"Ти надіслав документ: {doc.file_name}")
+
     elif message.sticker:
         st = message.sticker
-        print(
-            f"[STICKER] emoji={st.emoji}, animated={st.is_animated}, "
-            f"video={st.is_video}, file_id={st.file_id}"
-        )
         await message.answer(f"Ти надіслав стікер: {st.emoji}")
+
     elif message.voice:
         vo = message.voice
-        print(f"[VOICE] duration={vo.duration}s, file_id={vo.file_id}")
         await message.answer(f"Ти надіслав голосове повідомлення: {vo.duration}s")
+
     elif message.video:
         vi = message.video
-        print(
-            f"[VIDEO] duration={vi.duration}s, size={vi.width}x{vi.height}, "
-            f"file_id={vi.file_id}"
-        )
         await message.answer(f"Ти надіслав відео: {vi.duration}s")
+
     else:
         print(f"[OTHER] {message.model_dump(exclude_none=True)}")
 
