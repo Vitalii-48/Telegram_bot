@@ -9,3 +9,9 @@ HTML_TAG_EXAMPLES: dict[str, str] = {
         "Цитата": "<blockquote>Цитата з повідомлення</blockquote>",
         "Спойлер": "<tg-spoiler>прихований текст</tg-spoiler>",
 }
+
+SAVED_PHOTO = "AgACAgIAAxkBAAIEpGsRXT3-NvLG4bVTXLkoSX1zvpUQAAImJ2sbWeaQSCoSu9-XOf8EAQADAgADeAADPQQ"
+
+SAVED_STICKER = "CAACAgIAAxkBAAIEa2sQY2-499jes2WxlPpQfE3pmrVRAAImDAACeEl5SjABOKmPZFTCPQQ"
+
+LOCAL_PHOTO = "images/photo_internet.jpg"
