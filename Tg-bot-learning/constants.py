@@ -18,6 +18,27 @@ R_KB_LIST ={
         "delete_list": "🗑️ Все видалити"
 }
 
+GENRE_ITEMS = {
+    "genre_rock": ["🎸 Рок", "рок ⚡"],
+    "genre_pop": ["🎤 Поп", "поп 🎶"],
+    "genre_rap": ["🎧 Реп", "реп 🎤"],
+    "genre_jazz": ["🎷 Джаз", "джаз 🎺"],
+    "genre_classical": ["🎻 Класична музика", "класика 🎼"],
+}
+
+FOOD_ITEMS = {
+    "food_pizza": ["🍕 Піца", "піцу 🧀"],
+    "food_sushi": ["🍣 Суші", "суші 🥢"],
+    "food_burger": ["🍔 Бургер", "бургер 🥩"],
+    "food_pasta": ["🍝 Паста", "пасту 🍅"],
+    "food_dessert": ["🍰 Десерт", "десерт 🍓"],
+}
+
+DINING_OPTIONS = {
+    "dining_here": ["🍽️ В приміщенні", "в приміщенні 🏠"],
+    "dining_takeaway": ["🥡 З собою", "з собою 🛍️"],
+}
+
 SAVED_PHOTO = "AgACAgIAAxkBAAIEpGsRXT3-NvLG4bVTXLkoSX1zvpUQAAImJ2sbWeaQSCoSu9-XOf8EAQADAgADeAADPQQ"
 
 SAVED_STICKER = "CAACAgIAAxkBAAIEa2sQY2-499jes2WxlPpQfE3pmrVRAAImDAACeEl5SjABOKmPZFTCPQQ"

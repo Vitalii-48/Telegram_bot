@@ -10,6 +10,7 @@ from handlers.format_text import router as format_router
 from handlers.command_arguments import router as cmd_arg_router
 from handlers.media import router as media_router
 from handlers.ui import router as ui_router
+from handlers.callback import router as callback_router
 
 
 async def  main():
@@ -21,6 +22,7 @@ async def  main():
     dp.include_router(cmd_arg_router)
     dp.include_router(ui_router)
     dp.include_router(media_router)
+    dp.include_router(callback_router)
     dp.include_router(format_router)
 
     print("Бот запущений")
