@@ -27,7 +27,7 @@ def echo_all(message):
     button_yes = types.InlineKeyboardButton(text='Так', callback_data='yes')
     markup.add(button_yes)
     # Відправляємо зображення перед текстом
-    with open("fire3_FL_bot.jpg", "rb") as photo:  # Замініть "image.jpg" на вашу картинку
+    with open("images/fire3_FL_bot.jpg", "rb") as photo:  # Замініть "image.jpg" на вашу картинку
         botFL.send_photo(message.chat.id, photo)
 
     botFL.send_message(message.chat.id, message.text + ' Хочеш знати хто така Fire Lady?\nНажми    Так', reply_markup=markup)
