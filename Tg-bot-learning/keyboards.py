@@ -25,8 +25,8 @@ def build_inline_keyboard() -> InlineKeyboardMarkup:
 
 def build_food_keyboard() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
-    for text, call_d in FOOD_ITEMS.items():
-        builder.button(text=call_d[0], callback_data=text)
+    for key, item in FOOD_ITEMS.items():
+        builder.button(text=item[0], callback_data=key)
     builder.adjust(2)
     return builder.as_markup()
 
@@ -36,4 +36,10 @@ def build_dining_keyboard() -> InlineKeyboardMarkup:
     for text, call_d in DINING_OPTIONS.items():
         builder.button(text=call_d[0], callback_data=text)
     builder.adjust(2)
+    return builder.as_markup()
+
+
+def build_likes_keyboard(likes: int) -> InlineKeyboardMarkup:
+    builder = InlineKeyboardBuilder()
+    builder.button(text=f"👍 {likes}", callback_data="like")
     return builder.as_markup()
