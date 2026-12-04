@@ -1,10 +1,12 @@
+from config import BASE_DIR
+
 HTML_TAG_EXAMPLES: dict[str, str] = {
         "Жирний": "<b>важлива новина</b>",
         "Курсив": "<i>тиха підказка</i>",
         "Підкреслений": "<u>підкреслений текст</u>",
         "Закреслений": "<s>стара ціна</s>",
         "Моноширинний": "<code>/start</code>",
-        "Блок коду": "<pre>print('ПРИВІТ! Цеблок коду.')</pre>",
+        "Блок коду": "<pre>print('ПРИВІТ! Це блок коду.')</pre>",
         "Посилання": '<a href="https://t.me">Telegram</a>',
         "Цитата": "<blockquote>Цитата з повідомлення</blockquote>",
         "Спойлер": "<tg-spoiler>прихований текст</tg-spoiler>",
@@ -20,4 +22,4 @@ SAVED_PHOTO = "AgACAgIAAxkBAAIEpGsRXT3-NvLG4bVTXLkoSX1zvpUQAAImJ2sbWeaQSCoSu9-XO
 
 SAVED_STICKER = "CAACAgIAAxkBAAIEa2sQY2-499jes2WxlPpQfE3pmrVRAAImDAACeEl5SjABOKmPZFTCPQQ"
 
-LOCAL_PHOTO = "images/photo_internet.jpg"
+LOCAL_PHOTO = BASE_DIR / "images" / "photo_internet.jpg"
