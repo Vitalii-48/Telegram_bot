@@ -4,3 +4,4 @@ class Anketa(StatesGroup):
     name = State()
     age = State()
     likes_food = State()
+    favorite_number = State()

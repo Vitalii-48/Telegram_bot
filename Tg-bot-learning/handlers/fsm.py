@@ -19,20 +19,36 @@ async def start_anketa(message: Message, state: FSMContext):
 
 @router.message(StateFilter(Anketa.name))
 async def get_name(message: Message, state: FSMContext):
-    await state.update_data(name=message.text)
+    if message.text is None or not message.text.strip():
+        await message.answer("Напиши, будь ласка, своє ім'я текстом.")
+        return
+
+    name = message.text.strip()
+    await state.update_data(name=name)
     await state.set_state(Anketa.age)
     await message.answer(
-        f"Приємно познайомитися {message.text.strip()}!\n"
+        f"Приємно познайомитися, {name}!\n"
         f"Скільки тобі років?"
     )
 
+
 @router.message(StateFilter(Anketa.age))
 async def get_age(message: Message, state: FSMContext):
-    if not message.text or not message.text.isdigit():
+    if message.text is None:
         await message.answer("Будь ласка, введіть вік числом, наприклад: 20")
         return
 
-    age = int(message.text)
+    age_raw = message.text.strip()
+    try:
+        age = int(age_raw)
+    except (ValueError, TypeError):
+        await message.answer("Будь ласка, введіть вік числом, наприклад: 20")
+        return
+
+    if age <= 0:
+        await message.answer("Вік має бути більшим за нуль. Введи ще раз")
+        return
+
     await state.update_data(age=age)
 
     if age >= 18:
@@ -40,18 +56,35 @@ async def get_age(message: Message, state: FSMContext):
     else:
         await message.answer("Тобі ще є що рости")
 
+    await state.set_state(Anketa.favorite_number)
+    await message.answer("Яке твоє улюблене додатне число?")
+
+
+@router.message(StateFilter(Anketa.favorite_number))
+async def get_fav_number(message: Message, state: FSMContext):
+    number_raw = message.text.strip() if message.text else ""
+    if not number_raw.isdigit() or int(number_raw) <= 0:
+        await message.answer("Це не схоже на додатне число. Має бути ціле число більше 0")
+        return
+
+    number = int(number_raw)
+    await state.update_data(favorite_number=number)
     await state.set_state(Anketa.likes_food)
-    await message.answer("Яку їжу ти полюбляєш?")
+    await message.answer(f"Цікавий вибір — {number}. А яка твоя улюблена їжа?")
+
 
 @router.message(StateFilter(Anketa.likes_food))
 async def get_likes_food(message: Message, state: FSMContext):
+    if message.text is None or not message.text.strip():
+        await message.answer("Напиши, будь ласка, улюблену їжу текстом.")
+        return
+
     await state.update_data(likes_food=message.text.strip())
     data = await state.get_data()
     await state.clear()
     await message.answer(
-        f"Гарне знайомство {data['name']}."
-        f"Тобі {data['age']} років. Тобі подобається {data['likes_food']}"
+        f"Гарне знайомство, {data['name']}.\n"
+        f"Тобі {data['age']} років.\n"
+        f"Ти любиш {data['likes_food']}.\n"
+        f"Твоє улюблене число — {data['favorite_number']}."
     )
-
-
-
