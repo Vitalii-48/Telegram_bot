@@ -19,7 +19,8 @@ async def start_anketa(message: Message, state: FSMContext):
 
 @router.message(StateFilter(Anketa.name))
 async def get_name(message: Message, state: FSMContext):
-    if message.text is None or not message.text.strip():
+    raw_name = message.text
+    if raw_name is None or not raw_name.strip().isalnum():
         await message.answer("Напиши, будь ласка, своє ім'я текстом.")
         return
 
@@ -57,11 +58,15 @@ async def get_age(message: Message, state: FSMContext):
         await message.answer("Тобі ще є що рости")
 
     await state.set_state(Anketa.favorite_number)
-    await message.answer("Яке твоє улюблене додатне число?")
+    await message.answer("Яке твоє улюблене число?")
 
 
 @router.message(StateFilter(Anketa.favorite_number))
 async def get_fav_number(message: Message, state: FSMContext):
+    if message.text is None:
+        await message.answer("Впишіть бкдь-яке число більше 0")
+        return
+    
     number_raw = message.text.strip() if message.text else ""
     if not number_raw.isdigit() or int(number_raw) <= 0:
         await message.answer("Це не схоже на додатне число. Має бути ціле число більше 0")
