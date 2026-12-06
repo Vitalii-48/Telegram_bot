@@ -2,7 +2,7 @@ from aiogram.types import KeyboardButton, ReplyKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder, ReplyKeyboardBuilder
 from aiogram.types import InlineKeyboardMarkup
 
-from constants import R_KB_LIST, GENRE_ITEMS, DINING_OPTIONS, FOOD_ITEMS
+from constants import CANCEL_BTN_TEXT, DINING_OPTIONS, GENRE_ITEMS, FOOD_ITEMS, R_KB_LIST
 
 
 def build_reply_keyboard() -> ReplyKeyboardMarkup:
@@ -43,3 +43,9 @@ def build_likes_keyboard(likes: int) -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
     builder.button(text=f"👍 {likes}", callback_data="like")
     return builder.as_markup()
+
+
+def cancel_keyboard() -> ReplyKeyboardMarkup:
+    builder = ReplyKeyboardBuilder()
+    builder.add(KeyboardButton(text=CANCEL_BTN_TEXT))
+    return builder.as_markup(resize_keyboard=True)

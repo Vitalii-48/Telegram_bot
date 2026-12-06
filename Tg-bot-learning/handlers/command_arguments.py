@@ -1,6 +1,6 @@
 from aiogram import Router
 from aiogram.filters import Command, CommandObject
-from aiogram.types import Message
+from aiogram.types import Message, ReplyKeyboardRemove
 from aiogram.utils.markdown import html_decoration as hd
 
 
@@ -33,5 +33,8 @@ async def add_recipe_handler(message: Message, command: CommandObject):
 
     safe_title = hd.quote(recipe_title)
     ingradients_line = "\n".join([f"<i>{hd.quote(ingredient)}</i>" for ingredient in ingredients])
-    await message.answer(f"Рецепт <b>{safe_title}</b> додано до списку з такими інгредієнтами:\n"
-                         f"{ingradients_line}")
+    await message.answer(
+        f"Рецепт <b>{safe_title}</b> додано до списку з такими інгредієнтами:\n"
+        f"{ingradients_line}",
+        reply_markup=ReplyKeyboardRemove()
+    )

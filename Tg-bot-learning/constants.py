@@ -32,6 +32,8 @@ R_KB_LIST ={
         "delete_list": "🗑️ Все видалити"
 }
 
+CANCEL_BTN_TEXT = "❌ Відмінити опитування"
+
 GENRE_ITEMS = {
     "genre_rock": ["🎸 Рок", "рок ⚡"],
     "genre_pop": ["🎤 Поп", "поп 🎶"],

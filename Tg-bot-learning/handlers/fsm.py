@@ -1,8 +1,10 @@
-from aiogram import Router
+from aiogram import Router, F
 from aiogram.filters import Command, StateFilter
 from aiogram.fsm.context import FSMContext
-from aiogram.types import Message
+from aiogram.types import Message, ReplyKeyboardRemove
 
+from constants import CANCEL_BTN_TEXT
+from keyboards import cancel_keyboard
 from states import Anketa
 
 router = Router()
@@ -13,8 +15,20 @@ async def start_anketa(message: Message, state: FSMContext):
     await state.set_state(Anketa.name)
     await message.answer(
         "Привіт, заповнимо анкету\n"
-        "Як тебе звати?"
+        "Як тебе звати?",
+        reply_markup=cancel_keyboard()
     )
+
+
+@router.message(F.text == CANCEL_BTN_TEXT, StateFilter("*"))
+async def cancel_button(message: Message, state: FSMContext):
+    if await state.get_state() is None:
+        return
+
+    await state.clear()
+    await message.answer(
+        "Анкета відмінена",
+        reply_markup=ReplyKeyboardRemove())
 
 
 @router.message(StateFilter(Anketa.name))
@@ -64,9 +78,9 @@ async def get_age(message: Message, state: FSMContext):
 @router.message(StateFilter(Anketa.favorite_number))
 async def get_fav_number(message: Message, state: FSMContext):
     if message.text is None:
-        await message.answer("Впишіть бкдь-яке число більше 0")
+        await message.answer("Впишіть будь-яке число більше 0")
         return
-    
+
     number_raw = message.text.strip() if message.text else ""
     if not number_raw.isdigit() or int(number_raw) <= 0:
         await message.answer("Це не схоже на додатне число. Має бути ціле число більше 0")
@@ -91,5 +105,6 @@ async def get_likes_food(message: Message, state: FSMContext):
         f"Гарне знайомство, {data['name']}.\n"
         f"Тобі {data['age']} років.\n"
         f"Ти любиш {data['likes_food']}.\n"
-        f"Твоє улюблене число — {data['favorite_number']}."
+        f"Твоє улюблене число — {data['favorite_number']}.",
+        reply_markup=ReplyKeyboardRemove()
     )
