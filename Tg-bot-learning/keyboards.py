@@ -1,13 +1,12 @@
-from aiogram.types import KeyboardButton, ReplyKeyboardMarkup
+from aiogram.types import InlineKeyboardMarkup, KeyboardButton, ReplyKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder, ReplyKeyboardBuilder
-from aiogram.types import InlineKeyboardMarkup
 
 from constants import CANCEL_BTN_TEXT, DINING_OPTIONS, GENRE_ITEMS, FOOD_ITEMS, R_KB_LIST
 
 
 def build_reply_keyboard() -> ReplyKeyboardMarkup:
     builder = ReplyKeyboardBuilder()
-    for _, button in R_KB_LIST.items():
+    for button in R_KB_LIST.values():
         builder.add(KeyboardButton(text=button))
     builder.adjust(2,1)
     return builder.as_markup(
@@ -17,8 +16,8 @@ def build_reply_keyboard() -> ReplyKeyboardMarkup:
 
 def build_inline_keyboard() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
-    for text, call_d in GENRE_ITEMS.items():
-        builder.button(text=call_d[0], callback_data=text)
+    for key, item in GENRE_ITEMS.items():
+        builder.button(text=item[0], callback_data=key)
     builder.adjust(2, 2)
     return builder.as_markup()
 
@@ -33,8 +32,8 @@ def build_food_keyboard() -> InlineKeyboardMarkup:
 
 def build_dining_keyboard() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
-    for text, call_d in DINING_OPTIONS.items():
-        builder.button(text=call_d[0], callback_data=text)
+    for key, item in DINING_OPTIONS.items():
+        builder.button(text=item[0], callback_data=key)
     builder.adjust(2)
     return builder.as_markup()
 

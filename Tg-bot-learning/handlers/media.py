@@ -13,7 +13,7 @@ async def send_photo(message: Message, command: CommandObject):
     if command.args:
         await message.answer_photo(
             photo=FSInputFile(LOCAL_PHOTO),
-            caption="Ось фото для тебе з компютера!")
+            caption="Ось фото для тебе з комп'ютера!")
     else:
         await message.answer_photo(
             photo=SAVED_PHOTO,

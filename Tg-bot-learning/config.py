@@ -8,9 +8,9 @@ ENV = BASE_DIR/".env"
 load_dotenv(ENV)
 
 def load_config() -> str:
-    BOT_TOKEN = os.getenv("MY_BOT_TOKEN")
-    if not BOT_TOKEN:
+    token = os.getenv("MY_BOT_TOKEN")
+    if not token:
         raise ValueError(
             f"Не задано змінну оточення MY_BOT_TOKEN у файлі {ENV}"
         )
-    return BOT_TOKEN
+    return token

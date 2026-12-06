@@ -20,9 +20,11 @@ async def start_anketa(message: Message, state: FSMContext):
     )
 
 
+@router.message(Command("cancel"))
 @router.message(F.text == CANCEL_BTN_TEXT, StateFilter("*"))
 async def cancel_button(message: Message, state: FSMContext):
     if await state.get_state() is None:
+        await message.answer("Нічого скасовувати.")
         return
 
     await state.clear()
@@ -60,8 +62,8 @@ async def get_age(message: Message, state: FSMContext):
         await message.answer("Будь ласка, введіть вік числом, наприклад: 20")
         return
 
-    if age <= 0:
-        await message.answer("Вік має бути більшим за нуль. Введи ще раз")
+    if not 0 < age < 120:
+        await message.answer("Вік має бути від 1 до 119. Введи ще раз.")
         return
 
     await state.update_data(age=age)

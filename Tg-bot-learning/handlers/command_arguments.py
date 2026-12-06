@@ -32,7 +32,7 @@ async def add_recipe_handler(message: Message, command: CommandObject):
         return
 
     safe_title = hd.quote(recipe_title)
-    ingradients_line = "\n".join([f"<i>{hd.quote(ingredient)}</i>" for ingredient in ingredients])
+    ingredients_line = "\n".join([f"<i>{hd.quote(ingredient)}</i>" for ingredient in ingredients])
     await message.answer(
         f"Рецепт <b>{safe_title}</b> додано до списку з такими інгредієнтами:\n"
         f"{ingradients_line}",
