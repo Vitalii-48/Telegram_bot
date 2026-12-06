@@ -3,7 +3,7 @@ from aiogram.filters import Command, CommandObject
 from aiogram.types import Message, FSInputFile
 
 from constants import LOCAL_PHOTO, SAVED_PHOTO, SAVED_STICKER
-from handlers import callback
+from handlers.demo import inline
 from keyboards import build_likes_keyboard
 
 router = Router()
@@ -25,7 +25,7 @@ async def send_meme(message: Message):
     await message.answer_sticker(sticker=SAVED_STICKER)
     await message.answer(
         "Ось мем для тебе! Подобається?",
-        reply_markup=build_likes_keyboard(callback.likes))
+        reply_markup=build_likes_keyboard(inline.likes))
 
 
 @router.message(F.photo | F.document | F.sticker | F.voice | F.video)

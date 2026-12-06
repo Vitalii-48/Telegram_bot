@@ -35,6 +35,6 @@ async def add_recipe_handler(message: Message, command: CommandObject):
     ingredients_line = "\n".join([f"<i>{hd.quote(ingredient)}</i>" for ingredient in ingredients])
     await message.answer(
         f"Рецепт <b>{safe_title}</b> додано до списку з такими інгредієнтами:\n"
-        f"{ingradients_line}",
+        f"{ingredients_line}",
         reply_markup=ReplyKeyboardRemove()
     )

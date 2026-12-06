@@ -1,23 +1,18 @@
-from aiogram import F, Router
+from aiogram import Bot, F, Router
 from aiogram.filters import Command, CommandStart, StateFilter
 from aiogram.fsm.context import FSMContext
-from aiogram.types import Message
+from aiogram.types import Message, BotCommandScopeChat
 
 from constants import BOT_COMMANDS
-from keyboards import build_reply_keyboard
 
 
 router = Router()
 
 @router.message(CommandStart())
-async def start_handler(message: Message, state: FSMContext):
+async def start_handler(message: Message, state: FSMContext, bot: Bot):
     await state.clear()
-    keyboard = build_reply_keyboard()
-    await message.answer(
-        "Привіт! Я Курча-помічник 🐤\n"
-        "Що будемо робити сьогодні?",
-        reply_markup=keyboard
-    )
+    await bot.delete_my_commands(scope=BotCommandScopeChat(chat_id=message.chat.id))
+    await message.answer("Почнемо?")
 
 
 @router.message(Command("help"))

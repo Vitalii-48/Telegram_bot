@@ -9,12 +9,11 @@ from aiogram.types import BotCommand
 from config import load_config
 from constants import BOT_COMMANDS
 from handlers.basics import router as basics_router
-from handlers.format_text import router as format_router
-from handlers.command_arguments import router as cmd_arg_router
-from handlers.media import router as media_router
+from handlers.recipes import router as recipes_router
 from handlers.ui import router as ui_router
-from handlers.callback import router as callback_router
-from handlers.fsm import router as fsm_router
+from handlers.demo import router as demo_router
+
+DEMO = True # for local
 
 
 async def setup_commands(bot):
@@ -31,14 +30,10 @@ async def  main():
         default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher(storage=MemoryStorage())
     dp.include_router(basics_router)
-    dp.include_router(cmd_arg_router)
+    dp.include_router(recipes_router)
     dp.include_router(ui_router)
-    dp.include_router(media_router)
-    dp.include_router(callback_router)
-    dp.include_router(fsm_router)
-    dp.include_router(format_router)
-
-
+    if DEMO:
+        dp.include_router(demo_router)
 
     dp.startup.register(setup_commands)
 

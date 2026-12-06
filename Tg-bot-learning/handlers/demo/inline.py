@@ -4,7 +4,13 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
 from constants import GENRE_ITEMS, FOOD_ITEMS, DINING_OPTIONS
-from keyboards import build_inline_keyboard, build_food_keyboard, build_dining_keyboard, build_likes_keyboard
+from keyboards import (
+    build_inline_keyboard,
+    build_food_keyboard,
+    build_dining_keyboard,
+    build_likes_keyboard,
+    build_reply_keyboard
+)
 
 router = Router()
 
@@ -23,6 +29,14 @@ async def on_food(message: Message):
     keyboard = build_food_keyboard()
     await message.answer(
         "Оберіть опцію для замовлення:",
+        reply_markup=keyboard)
+
+
+@router.message(Command("task"))
+async def on_food(message: Message):
+    keyboard = build_reply_keyboard()
+    await message.answer(
+        "Виберіть завдання.",
         reply_markup=keyboard)
 
 
